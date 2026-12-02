@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSP Lab (Simple): signal processing, plain English</title>
+<meta name="description" content="Short animations explaining how sound, pictures, and video work, rewritten in ultra-simple plain English.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css?v=14350751">
+</head>
+<body>
+<nav class="sites wrap" aria-label="More tools">
+  <span class="sites-label">More tools</span>
+  <a class="site" href="https://samdsmithuk.gitlab.io/synthlab/" target="_blank" rel="noopener"
+     title="A synthesiser and step sequencer in the browser. Every part has a live animation of how it works.">
+    <img src="more/synthlab.png" alt="" width="28" height="28"><span><b>Synth Lab</b><small>Synth and sequencer</small></span><span aria-hidden="true">&#8599;</span></a>
+  <a class="site" href="https://gitlab.com/SamDSmithUK/ListenLab" target="_blank" rel="noopener"
+     title="Free listening tests in the browser for audio research and teaching: MUSHRA, A/B, ABX and MOS.">
+    <img src="more/listenlab.png" alt="" width="28" height="28"><span><b>ListenLab</b><small>Listening tests</small></span><span aria-hidden="true">&#8599;</span></a>
+</nav>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Signal processing, made simple</p>
+    <h1><img class="logo" src="logo.png" alt="" width="56" height="56">DSP Lab</h1>
+    <p class="lead">Short animations showing how sound, pictures, and video work — with every explanation rewritten in short, jargon-free plain English.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<nav class="map wrap" id="map" aria-label="Topics"></nav>
+
+<div class="tools" id="tools">
+  <div class="wrap tools-in">
+    <label class="search"><span class="sr-only">Search animations</span>
+      <input id="q" type="search" placeholder="Search, e.g. aliasing, FFT, reverb, JPEG" autocomplete="off"></label>
+    <button class="toggle" id="snd" type="button" aria-pressed="false">&#128266; With sound</button>
+    <select id="jump" aria-label="Go to a topic"><option value="">Go to a topic&hellip;</option></select>
+    <p class="count" id="count" role="status"></p>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <p>Original animations and site by Dr Samuel Smith, Birmingham City University (<a href="https://samdsmithuk.gitlab.io/dsplab/" target="_blank" rel="noopener">DSP Lab</a>). Explanations rewritten in simple plain English. &#128266; means an animation has sound: use headphones or speakers.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <div class="dlg">
+    <div class="bar">
+      <div class="bar-title"><span class="crumb" id="dcrumb"></span><h2 id="dtitle"></h2></div>
+      <button type="button" id="dprev" aria-label="Previous animation" title="Previous (&larr;)">&#9664;</button>
+      <button type="button" id="dnext" aria-label="Next animation" title="Next (&rarr;)">&#9654;</button>
+      <button type="button" id="dclose" title="Close (Esc)">Close</button>
+    </div>
+    <div class="vwrap"><video id="dvid" controls playsinline preload="auto"></video>
+      <p class="loading" id="dload" role="status" hidden>Loading the animation&hellip;</p></div>
+    <div class="notes" id="dnotes"></div>
+  </div>
+</dialog>
+
+<script src="data.js?v=14350751"></script>
+<script src="app.js?v=14350751"></script>
+</body>
+</html>
